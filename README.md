@@ -4,12 +4,17 @@ Player profiles that follow a person between servers, without letting those serv
 
 GameSpice addon under the MIT licence, built with Claude Code; `examples/user_demo.tscn` runs headless as its test. Player profiles in every game of [Zee's Games](https://zeesgames.com) go through it, on live servers built from GameSpice addons. Bug reports go to the [issue tracker](https://github.com/gamespice-platform/user/issues).
 
-## Install
+## Install / Getting started
 
 1. Get [Godot 4.7](https://godotengine.org/download).
 2. Either use [GameSpice Bootstrap](https://github.com/gamespice-platform/bootstrap), which clones every project and links the addons, or copy `addons/gs_user/` and [GameSpice Core](https://github.com/gamespice-platform/core)'s `addons/gs_core/` into your project and enable both in *Project > Project Settings > Plugins*.
 
 GameSpice Core and [GameSpice Save](https://github.com/gamespice-platform/save) (copy its `addons/gs_save/` beside `gs_core`) are the dependencies. [GameSpice Auth](https://github.com/gamespice-platform/auth), [GameSpice Server](https://github.com/gamespice-platform/server) and [GameSpice User Avatar](https://github.com/gamespice-platform/user-avatar) work with it and none is imported.
+
+```bash
+git clone https://github.com/gamespice-platform/user
+cp -r user/addons/gs_user your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Use
 
@@ -38,7 +43,7 @@ scoped_id = base64url(HMAC-SHA256(key, scope + U+001F + account_id))[:22]
 
 It is stable for that player on that server, so bans and profiles work, different on every other scope, so operators cannot correlate, and not reversible, because the key never leaves whoever mints identities. A player who wants to be recognised across a set of servers opts into a shared scope. A standalone server with no issuer generates its own key on first run.
 
-## What is in it
+## What it does
 
 | Class | What it is |
 | --- | --- |
@@ -84,6 +89,10 @@ An authenticated player cannot rename themselves by default, because overriding 
 ## Testing
 
 Import the project once, then run `examples/user_demo.tscn` headless with Godot. It exits non-zero on failure.
+
+## Documentation
+
+- [`docs/design.md`](docs/design.md): Design.
 
 ## Used by
 
